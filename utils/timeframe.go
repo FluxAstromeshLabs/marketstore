@@ -187,13 +187,12 @@ func (cd *CandleDuration) Ceil(ts time.Time) time.Time {
 }
 
 func (cd *CandleDuration) QueryableTimeframe() string {
-	if cd.suffix != "M" {
-		for i := len(Timeframes) - 1; i >= 0; i-- {
-			if cd.duration%Timeframes[i].Duration == time.Duration(0) {
-				return Timeframes[i].String
-			}
+	for i := len(Timeframes) - 1; i >= 0; i-- {
+		if cd.duration%Timeframes[i].Duration == time.Duration(0) {
+			return Timeframes[i].String
 		}
 	}
+	// if timeframe not found, return 1 Day
 	return "1D"
 }
 
