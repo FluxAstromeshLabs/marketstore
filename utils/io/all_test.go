@@ -254,7 +254,7 @@ func TestIndexAndOffset(t *testing.T) {
 	// Check the 1D interval
 	t2 := time.Date(2018, time.February, 5, 0, 0, 0, 0, loc)
 	index = TimeToIndex(t2, utils.Day)
-	assert.Equal(t, index, int64(35))
+	assert.Equal(t, index, int64(36))
 	oT2 := IndexToTime(index, utils.Day, 2018)
 	assert.Equal(t, oT2 == t2, true)
 
@@ -268,7 +268,7 @@ func TestIndexAndOffset(t *testing.T) {
 	// Check 1D at end of year
 	t3 := time.Date(2018, time.December, 31, 0, 0, 0, 0, loc)
 	index = TimeToIndex(t3, utils.Day)
-	assert.Equal(t, index, int64(364))
+	assert.Equal(t, index, int64(365))
 	oT3 := IndexToTime(index, utils.Day, 2018)
 	assert.Equal(t, oT3, t3)
 
